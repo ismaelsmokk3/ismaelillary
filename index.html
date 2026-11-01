@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -12,9 +13,7 @@
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     background: #000;
@@ -23,9 +22,7 @@ body {
     overflow-x: hidden;
 }
 
-/* =========================
-   PANTALLA DE DESBLOQUEO
-========================= */
+/* DESBLOQUEO */
 
 #lockScreen {
     position: fixed;
@@ -112,31 +109,16 @@ body {
 }
 
 @keyframes lockAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes lockStarFloat {
-    0%,100% {
-        transform: translateY(0) rotate(0);
-    }
-
-    50% {
-        transform: translateY(-8px) rotate(10deg);
-    }
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-8px) rotate(10deg); }
 }
 
-
-/* =========================
-   ESTRELLAS
-========================= */
+/* ESTRELLAS */
 
 .stars {
     position: fixed;
@@ -155,21 +137,11 @@ body {
 }
 
 @keyframes twinkle {
-    0%,100% {
-        opacity: .2;
-        transform: scale(.7);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.4);
-    }
+    0%,100% { opacity: .2; transform: scale(.7); }
+    50% { opacity: 1; transform: scale(1.4); }
 }
 
-
-/* =========================
-   INTRO
-========================= */
+/* INTRO */
 
 .intro {
     min-height: 100vh;
@@ -220,7 +192,6 @@ body {
         transform: scale(.7);
         filter: blur(10px);
     }
-
     to {
         opacity: 1;
         transform: scale(1);
@@ -229,21 +200,11 @@ body {
 }
 
 @keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-
-/* =========================
-   SECCIONES
-========================= */
+/* SECCIONES */
 
 section {
     min-height: 100vh;
@@ -258,10 +219,7 @@ section {
     text-align: center;
 }
 
-
-/* =========================
-   PORTADA FOTO 12
-========================= */
+/* PORTADA */
 
 .cover-photo {
     width: min(430px, 90vw);
@@ -280,23 +238,13 @@ section {
 }
 
 @keyframes float {
-    0%,100% {
-        transform: translateY(0) rotate(-1deg);
-    }
-
-    50% {
-        transform: translateY(-15px) rotate(1deg);
-    }
+    0%,100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-15px) rotate(1deg); }
 }
 
+/* FOTOS */
 
-/* =========================
-   FOTOS
-========================= */
-
-.photo-section {
-    min-height: 90vh;
-}
+.photo-section { min-height: 90vh; }
 
 .photo-wrapper {
     display: flex;
@@ -332,51 +280,17 @@ section {
     font-size: 13px;
 }
 
+.photo-section:nth-of-type(3) .photo { transform: rotate(2deg); }
+.photo-section:nth-of-type(4) .photo { transform: rotate(-2deg); }
+.photo-section:nth-of-type(5) .photo { transform: rotate(1deg); }
+.photo-section:nth-of-type(6) .photo { transform: rotate(-1.5deg); }
+.photo-section:nth-of-type(7) .photo { transform: rotate(2.5deg); }
+.photo-section:nth-of-type(8) .photo { transform: rotate(-2deg); }
+.photo-section:nth-of-type(9) .photo { transform: rotate(1deg); }
+.photo-section:nth-of-type(10) .photo { transform: rotate(-1deg); }
+.photo-section:nth-of-type(11) .photo { transform: rotate(2deg); }
 
-/* =========================
-   ROTACIONES
-========================= */
-
-.photo-section:nth-of-type(3) .photo {
-    transform: rotate(2deg);
-}
-
-.photo-section:nth-of-type(4) .photo {
-    transform: rotate(-2deg);
-}
-
-.photo-section:nth-of-type(5) .photo {
-    transform: rotate(1deg);
-}
-
-.photo-section:nth-of-type(6) .photo {
-    transform: rotate(-1.5deg);
-}
-
-.photo-section:nth-of-type(7) .photo {
-    transform: rotate(2.5deg);
-}
-
-.photo-section:nth-of-type(8) .photo {
-    transform: rotate(-2deg);
-}
-
-.photo-section:nth-of-type(9) .photo {
-    transform: rotate(1deg);
-}
-
-.photo-section:nth-of-type(10) .photo {
-    transform: rotate(-1deg);
-}
-
-.photo-section:nth-of-type(11) .photo {
-    transform: rotate(2deg);
-}
-
-
-/* =========================
-   MODAL
-========================= */
+/* MODAL */
 
 .modal {
     position: fixed;
@@ -390,9 +304,7 @@ section {
     z-index: 20;
 }
 
-.modal.active {
-    display: flex;
-}
+.modal.active { display: flex; }
 
 .modal-box {
     width: min(600px,95vw);
@@ -417,25 +329,13 @@ section {
 }
 
 @keyframes modalIn {
-    from {
-        opacity: 0;
-        transform: scale(.85);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+    from { opacity: 0; transform: scale(.85); }
+    to { opacity: 1; transform: scale(1); }
 }
 
+/* MÚSICA */
 
-/* =========================
-   MÚSICA
-========================= */
-
-.music {
-    text-align: center;
-}
+.music { text-align: center; }
 
 .music h2 {
     font-size: 35px;
@@ -462,14 +362,9 @@ section {
     border: 0;
 }
 
+/* CARTA ORIGINAL */
 
-/* =========================
-   CARTA
-========================= */
-
-.letter-section {
-    align-items: flex-start;
-}
+.letter-section { align-items: flex-start; }
 
 .letter {
     width: min(850px,95vw);
@@ -501,10 +396,7 @@ section {
     margin-top: 35px;
 }
 
-
-/* =========================
-   FINAL
-========================= */
+/* FINAL ORIGINAL */
 
 .final {
     min-height: 100vh;
@@ -555,10 +447,7 @@ section {
     min-height: 40px;
 }
 
-
-/* =========================
-   ESTRELLAS ROSAS
-========================= */
+/* ESTRELLAS ROSAS */
 
 .pink-star {
     position: fixed;
@@ -574,17 +463,13 @@ section {
         opacity: 1;
         transform: scale(.3) translateY(0) rotate(0deg);
     }
-
     100% {
         opacity: 0;
         transform: scale(1.5) translateY(-180px) rotate(180deg);
     }
 }
 
-
-/* =========================
-   APARICIÓN AL HACER SCROLL
-========================= */
+/* APARICIÓN AL HACER SCROLL */
 
 .reveal {
     opacity: 0;
@@ -597,456 +482,564 @@ section {
     transform: translateY(0);
 }
 
-
 /* =========================
-   MÓVIL
+   NUEVA PARTE: PRIMER MES
 ========================= */
 
+.future-section {
+    min-height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    gap: 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.future-title {
+    color: #ff75ad;
+    font-size: clamp(30px, 7vw, 48px);
+    margin-bottom: 15px;
+}
+
+.future-subtitle {
+    color: #aaa;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.counter-box {
+    width: min(750px, 95vw);
+    padding: 35px 15px;
+    border: 1px solid rgba(255,79,154,.5);
+    border-radius: 22px;
+    background: rgba(5,5,5,.8);
+    box-shadow: 0 0 45px rgba(255,70,150,.12);
+}
+
+.counter {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.counter-item {
+    min-width: 105px;
+    padding: 15px 10px;
+    border-radius: 15px;
+    background: rgba(255,79,154,.07);
+    border: 1px solid rgba(255,79,154,.25);
+}
+
+.counter-number {
+    display: block;
+    color: #ff75ad;
+    font-size: 38px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.counter-label {
+    display: block;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.counter-note {
+    margin-top: 30px;
+    color: #ff75ad;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* NUEVA CARTA */
+
+.month-letter {
+    width: min(800px, 95vw);
+    padding: 40px 30px;
+    border: 1px solid rgba(255,79,154,.6);
+    border-radius: 22px;
+    background: rgba(5,5,5,.9);
+    box-shadow: 0 0 45px rgba(255,70,150,.15);
+}
+
+.month-letter h2 {
+    color: #ff75ad;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.month-letter p {
+    color: #eee;
+    font-size: 17px;
+    line-height: 2;
+}
+
+.month-signature {
+    color: #ff75ad;
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+/* ESTRELLAS INTERACTIVAS */
+
+.interactive-stars {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    max-width: 550px;
+    margin: 15px auto;
+}
+
+.touch-star {
+    background: transparent;
+    border: none;
+    color: #ff75ad;
+    font-size: 32px;
+    cursor: pointer;
+    transition: .4s;
+    animation: starFloat 3s ease-in-out infinite;
+}
+
+.touch-star:nth-child(even) {
+    animation-delay: .7s;
+    color: white;
+}
+
+.touch-star:hover,
+.touch-star:active {
+    transform: scale(1.7) rotate(35deg);
+    text-shadow: 0 0 25px #ff4f9a;
+}
+
+.touch-star.moved {
+    transform: scale(1.6) rotate(180deg);
+    color: white;
+    text-shadow: 0 0 30px #ff4f9a;
+}
+
+@keyframes starFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.star-message {
+    color: #ff75ad;
+    min-height: 30px;
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+/* MÓVIL */
+
 @media (max-width:600px) {
-
-    section {
-        padding: 80px 15px;
-    }
-
-    .photo {
-        height: 430px;
-    }
-
-    .cover-photo {
-        height: 500px;
-    }
-
-    .letter {
-        padding: 30px 22px;
-    }
-
+    section { padding: 80px 15px; }
+    .photo { height: 430px; }
+    .cover-photo { height: 500px; }
+    .letter { padding: 30px 22px; }
     .letter p {
         font-size: 16px;
         line-height: 1.8;
     }
-
     .buttons {
         flex-direction: column;
         width: 180px;
     }
-
-    .btn {
-        width: 100%;
-    }
+    .btn { width: 100%; }
+    .month-letter { padding: 30px 22px; }
+    .counter-item { min-width: 115px; }
+    .counter-number { font-size: 32px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- =========================
-     DESBLOQUEO
-========================= -->
+<!-- DESBLOQUEO -->
 
 <div id="lockScreen">
-
     <div class="lockBox">
-
         <div class="lockStar">✦</div>
-
         <h1>Antes de entrar...</h1>
-
         <p>Hay una frase que tenés que saber.</p>
-
-        <input
-            type="text"
-            id="passwordInput"
-            placeholder="Escribila acá..."
-            autocomplete="off"
-        >
-
-        <button class="lockButton" onclick="unlockPage()">
-            Entrar
-        </button>
-
+        <input type="text" id="passwordInput"
+        placeholder="Escribila acá..." autocomplete="off">
+        <button class="lockButton" onclick="unlockPage()">Entrar</button>
         <div id="errorMessage"></div>
-
     </div>
-
 </div>
-
 
 <!-- ESTRELLAS -->
 
 <div class="stars" id="stars"></div>
 
-
 <!-- INTRO -->
 
 <section class="intro">
-
     <h1>Illary ♡</h1>
-
     <p>Hice algo para vos.</p>
-
-    <button
-        class="start"
-        onclick="document.getElementById('portada').scrollIntoView()"
-    >
+    <button class="start"
+    onclick="document.getElementById('portada').scrollIntoView()">
         Empezar
     </button>
-
 </section>
 
-
-<!-- FOTO 12: PORTADA -->
+<!-- PORTADA -->
 
 <section id="portada">
-
     <div class="content reveal">
-
-        <img
-            src="f622918f11a5c896288b2b385ab0b9f6.jpg"
-            class="cover-photo"
-            alt="Foto"
-        >
-
-        <div class="cover-title">
-            Para vos, Illary.
-        </div>
-
+        <img src="f622918f11a5c896288b2b385ab0b9f6.jpg"
+        class="cover-photo" alt="Foto">
+        <div class="cover-title">Para vos, Illary.</div>
     </div>
-
 </section>
-
 
 <!-- FOTO 1 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="1b255a5634d63da3ab9ac7287aac64df.jpg"
-            class="photo"
-            onclick="openModal('habia un lugar en tu cama y me volví un okupa,sol en la ventana y hiciste de lupa,no se de quién es la culpa')"
-            alt="Foto"
-        >
-
+        <img src="1b255a5634d63da3ab9ac7287aac64df.jpg"
+        class="photo"
+        onclick="openModal('habia un lugar en tu cama y me volví un okupa,sol en la ventana y hiciste de lupa,no se de quién es la culpa')"
+        alt="Foto">
         <div class="photo-label">01</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- FOTO 2 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="363b16f303895f756adc0fa99d9a0c75.jpg"
-            class="photo"
-            onclick="openModal('mamichula,por vos me hago bueno me hago malo,por vos pierdo por vos gano,mami en esa estamos')"
-            alt="Foto"
-        >
-
+        <img src="363b16f303895f756adc0fa99d9a0c75.jpg"
+        class="photo"
+        onclick="openModal('mamichula,por vos me hago bueno me hago malo,por vos pierdo por vos gano,mami en esa estamos')"
+        alt="Foto">
         <div class="photo-label">02</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- FOTO 3 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="56d91b64396c600ec6c9efbe90b88a01.jpg"
-            class="photo"
-            onclick="openModal('te hice reír tanto para matar el enojo')"
-            alt="Foto"
-        >
-
+        <img src="56d91b64396c600ec6c9efbe90b88a01.jpg"
+        class="photo"
+        onclick="openModal('te hice reír tanto para matar el enojo')"
+        alt="Foto">
         <div class="photo-label">03</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- FOTO 4 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="60c705fb487bfca4e3aeb782b330ed18.jpg"
-            class="photo"
-            onclick="openModal('tal vez el tiempo,sepa que siento,cuando me hablas,y me contás tu día-cuando se lleno la luna,vi tu rostro en una estrella')"
-            alt="Foto"
-        >
-
+        <img src="60c705fb487bfca4e3aeb782b330ed18.jpg"
+        class="photo"
+        onclick="openModal('tal vez el tiempo,sepa que siento,cuando me hablas,y me contás tu día-cuando se lleno la luna,vi tu rostro en una estrella')"
+        alt="Foto">
         <div class="photo-label">04</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- FOTO 5 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="649d25c24161444ca82fa00f603ba63d.jpg"
-            class="photo"
-            onclick="openModal('sin vos ya no hay luz sos mi eclipse solar ')"
-            alt="Foto"
-        >
-
+        <img src="649d25c24161444ca82fa00f603ba63d.jpg"
+        class="photo"
+        onclick="openModal('sin vos ya no hay luz sos mi eclipse solar ')"
+        alt="Foto">
         <div class="photo-label">05</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- FOTO 6 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="7147ea7aced17349de4901a43cf0abcc.jpg"
-            class="photo"
-            onclick="openModal(' y esperando por ver si saliera la luna,déjate querer,dímelo otra vez,un día con una noche oscura,si te vas,me quedo en esta calle sin salida')"
-            alt="Foto"
-        >
-
+        <img src="7147ea7aced17349de4901a43cf0abcc.jpg"
+        class="photo"
+        onclick="openModal(' y esperando por ver si saliera la luna, déjate querer,dímelo otra vez,un día con una noche oscura,si te vas,me quedo en esta calle sin salida')"
+        alt="Foto">
         <div class="photo-label">06</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- FOTO 7 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="9570201a38992657cedc0153880252b1.jpg"
-            class="photo"
-            onclick="openModal('se apaga el sol cuando te encuentro en el amanecer,justo cuando el tiempo empieza a desaparecer,mami aunque lo intentes no nos van a ver caer,todo Extremadura sabe que te vengo a ver')"
-            alt="Foto"
-        >
-
+        <img src="9570201a38992657cedc0153880252b1.jpg"
+        class="photo"
+        onclick="openModal('se apaga el sol cuando te encuentro en el amanecer,justo cuando el tiempo empieza a desaparecer,mami aunque lo intentes no nos van a ver caer,todo Extremadura sabe que te vengo a ver')"
+        alt="Foto">
         <div class="photo-label">07</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- FOTO 8 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="ab9fcbdf353badab29ab01ae72440ccb.jpg"
-            class="photo"
-            onclick="openModal('no voy a compartirla con nadie,puta saltame que me quedo solo y no quiero quedarme sin aire,quiero quedarme sin nadie,con tu culo encima de mi carne ¿Cuanto loco como yo? A cuánta les encanta mi flow? ¿Cuánta como vos?')"
-            alt="Foto"
-        >
-
+        <img src="ab9fcbdf353badab29ab01ae72440ccb.jpg"
+        class="photo"
+        onclick="openModal('no voy a compartirla con nadie,puta saltame que me quedo solo y no quiero quedarme sin aire,quiero quedarme sin nadie,con tu culo encima de mi carne ¿Cuanto loco como yo? A cuánta les encanta mi flow? ¿Cuánta como vos?')"
+        alt="Foto">
         <div class="photo-label">08</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- FOTO 9 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="ba2a72cebaf0f5fc12d508f6e92a17d8.jpg"
-            class="photo"
-            onclick="openModal('porque no puedo vivir,mucho menos si es sin ti,sos esa curita de amor si la herida me sangra,si te cuesta ser feliz,solamente ven a mí')"
-            alt="Foto"
-        >
-
+        <img src="ba2a72cebaf0f5fc12d508f6e92a17d8.jpg"
+        class="photo"
+        onclick="openModal('porque no puedo vivir,mucho menos si es sin ti,sos esa curita de amor si la herida me sangra,si te cuesta ser feliz,solamente ven a mí')"
+        alt="Foto">
         <div class="photo-label">09</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- FOTO 10 -->
 
 <section class="photo-section">
-
     <div class="photo-wrapper reveal">
-
-        <img
-            src="c70a1645e29b5e7d9ddbd6d45f8f51c3.jpg"
-            class="photo"
-            onclick="openModal('I can only see your face, when I close my eyes')"
-            alt="Foto"
-        >
-
+        <img src="c70a1645e29b5e7d9ddbd6d45f8f51c3.jpg"
+        class="photo"
+        onclick="openModal('I can only see your face, when I close my eyes')"
+        alt="Foto">
         <div class="photo-label">10</div>
         <div class="tap">tocá la foto</div>
-
     </div>
-
 </section>
-
 
 <!-- MÚSICA -->
 
 <section>
-
     <div class="music reveal">
-
         <h2>Ahora escuchá esto.</h2>
-
-        <p>
-            Porque obviamente una página así necesitaba una canción.
-        </p>
-
+        <p>Porque obviamente una página así necesitaba una canción.</p>
         <div class="video">
-
             <iframe
-                src="https://www.youtube.com/embed/dKVYuxTTmmA"
-                title="YouTube"
-                allow="autoplay; encrypted-media"
-                allowfullscreen>
+            src="https://www.youtube.com/embed/dKVYuxTTmmA"
+            title="YouTube"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
             </iframe>
-
         </div>
-
     </div>
-
 </section>
 
-
-<!-- CARTA -->
+<!-- CARTA ORIGINAL -->
 
 <section class="letter-section">
-
     <div class="letter reveal">
-
         <h2>Una carta</h2>
 
         <p>
-            illary,si illary no ary ni 3ry,no se en que momento empezaste a llamarme la atención,no sé en qué momento empecé a darme cuenta que eras mucho más que una cuenta de Instagram con la que coincidía en grupos,siempre me caíste bien,eso sí me acuerdo.
+        illary,si illary no ary ni 3ry,no se en que momento empezaste a llamarme la atención,no sé en qué momento empecé a darme cuenta que eras mucho más que una cuenta de Instagram con la que coincidía en grupos,siempre me caíste bien,eso sí me acuerdo.
         </p>
 
         <p>
-            Pero que importa de lo que me acuerde?Teniendo en cuenta que mi memoria es una mirada capaz no me acuerde ni de mandarte esto,espero que no,lo que realmente importa es de lo que nos acordaremos en el futuro,nos acordaremos de que fue todo mal?capaz nos acordamos de la linda relación que tuvimos,o de como nunca llegamos a nada,de acabar bien,o mal,eso es algo que nunca sabremos hasta que pase,no?
+        Pero que importa de lo que me acuerde?Teniendo en cuenta que mi memoria es una mirada capaz no me acuerde ni de mandarte esto,espero que no,lo que realmente importa es de lo que nos acordaremos en el futuro,nos acordaremos de que fue todo mal?capaz nos acordamos de la linda relación que tuvimos,o de como nunca llegamos a nada,de acabar bien,o mal,eso es algo que nunca sabremos hasta que pase,no?
         </p>
 
         <p>
-            Pero esto no es para ponerme filosófico,solo quería decirte lo mucho que te quiero,si ya se que lo sabes,si tal vez queda demasiado cliché decirlo en una carta.
+        Pero esto no es para ponerme filosófico,solo quería decirte lo mucho que te quiero,si ya se que lo sabes,si tal vez queda demasiado cliché decirlo en una carta.
         </p>
 
         <p>
-            Pero que querés que haga si es verdad,conseguiste volver a hacer llamad mi atención después de 1 año sin sentir nada por nadie,y será una boludez pero yo te lo agradeceré eternamente.
+        Pero que querés que haga si es verdad,conseguiste volver a hacer llamad mi atención después de 1 año sin sentir nada por nadie,y será una boludez pero yo te lo agradeceré eternamente.
         </p>
 
         <p>
-            Tampoco voy a decir nada que ya no sepas,me gustas,corte me gustas de verdad,no quiero decirlo solo por que es lo que se dicen en estos casos,me gustas mucho illary,me gusta cuando te haces la dura,cuando me hablas de lo que te gusta,cuando te enojas,cuando estas triste,cuando te pones sentimental(pocas veces por no decir ninguna)- y no se si yo te gusto igual,pero tampoco necesito saberlo pq esto no va a cambiar,y bueno no me entra más pq aunque haya creado yo entera la web tampoco puedo hacerlo eterno jajjajaja.
+        Tampoco voy a decir nada que ya no sepas,me gustas,corte me gustas de verdad,no quiero decirlo solo por que es lo que se dicen en estos casos,me gustas mucho illary,me gusta cuando te haces la dura,cuando me hablas de lo que te gusta,cuando te enojas,cuando estas triste,cuando te pones sentimental(pocas veces por no decir ninguna)- y no se si yo te gusto igual,pero tampoco necesito saberlo pq esto no va a cambiar,y bueno no me entra más pq aunque haya creado yo entera la web tampoco puedo hacerlo eterno jajjajaja.
         </p>
 
-        <p>
-            te amo illary,por siempre.
-        </p>
+        <p>te amo illary,por siempre.</p>
 
-        <p class="signature">
-            — Ismael ♡
-        </p>
-
+        <p class="signature">— Ismael ♡</p>
     </div>
-
 </section>
 
-
-<!-- FOTO 11: FINAL -->
+<!-- FINAL ORIGINAL -->
 
 <section class="final">
+    <img src="ed0ccaa49a0bc7ab68252d9bb19279c9.jpg"
+    class="final-photo reveal" alt="Foto">
 
-    <img
-        src="ed0ccaa49a0bc7ab68252d9bb19279c9.jpg"
-        class="final-photo reveal"
-        alt="Foto"
-    >
-
-    <h2 class="reveal">
-        Tengo una última pregunta...
-    </h2>
+    <h2 class="reveal">Tengo una última pregunta...</h2>
 
     <div class="buttons reveal">
-
-        <button class="btn" onclick="yesAnswer()">
-            Sí ♡
-        </button>
-
-        <button class="btn" onclick="noAnswer()">
-            No
-        </button>
-
+        <button class="btn" onclick="yesAnswer()">Sí ♡</button>
+        <button class="btn" onclick="noAnswer()">No</button>
     </div>
 
     <div class="final-message" id="finalMessage"></div>
-
 </section>
 
+<!-- NUEVA SECCIÓN: CONTADOR -->
 
-<!-- MODAL -->
+<section class="future-section">
 
-<div class="modal" id="modal">
+    <div class="content reveal">
 
-    <div class="modal-box">
+        <h2 class="future-title">
+            Y que el contador nunca pare. ♡
+        </h2>
 
-        <p id="modalText"></p>
+        <p class="future-subtitle">
+            No quiero contar cuánto nos falta,
+            quiero contar todo el tiempo que nos queda.
+        </p>
 
-        <div class="close" onclick="closeModal()">
-            cerrar
+        <div class="counter-box">
+
+            <div class="counter">
+
+                <div class="counter-item">
+                    <span class="counter-number" id="days">0</span>
+                    <span class="counter-label">DÍAS</span>
+                </div>
+
+                <div class="counter-item">
+                    <span class="counter-number" id="hours">00</span>
+                    <span class="counter-label">HORAS</span>
+                </div>
+
+                <div class="counter-item">
+                    <span class="counter-number" id="minutes">00</span>
+                    <span class="counter-label">MINUTOS</span>
+                </div>
+
+                <div class="counter-item">
+                    <span class="counter-number" id="seconds">00</span>
+                    <span class="counter-label">SEGUNDOS</span>
+                </div>
+
+            </div>
+
+            <p class="counter-note">
+                Y cada segundo, un poquito más de nosotros. 🤍
+            </p>
+
         </div>
 
     </div>
 
-</div>
+</section>
 
+<!-- NUEVA CARTA -->
+
+<section class="future-section">
+
+    <div class="month-letter reveal">
+
+        <h2>Feliz primer mes. ♡</h2>
+
+        <p>
+        Feliz mes mi amor,te amo con mi vida gracias por hacerme feliz este mes no lo cambiaría por nada,no tuve algo tan real nunca y ojalá nunca dejemos de ser como somos ahora porque me haces muy feliz,cada dia me enamoras un poco más y no sabes lo mucho que te agradezco que esté siempre,te adoro mi vida,feliz mes y a por muchos más🤍
+        </p>
+
+        <div class="month-signature">
+            — Ismael ♡
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ESTRELLAS INTERACTIVAS -->
+
+<section class="future-section">
+
+    <div class="content reveal">
+
+        <h2 class="future-title">
+            Un universo para nosotros.
+        </h2>
+
+        <p class="future-subtitle">
+            Tocá las estrellas, cada una guarda un poquito de magia.
+        </p>
+
+        <div class="interactive-stars">
+
+            <button class="touch-star" onclick="moveStar(this)">✦</button>
+            <button class="touch-star" onclick="moveStar(this)">★</button>
+            <button class="touch-star" onclick="moveStar(this)">✧</button>
+            <button class="touch-star" onclick="moveStar(this)">★</button>
+            <button class="touch-star" onclick="moveStar(this)">✦</button>
+            <button class="touch-star" onclick="moveStar(this)">✧</button>
+            <button class="touch-star" onclick="moveStar(this)">★</button>
+            <button class="touch-star" onclick="moveStar(this)">✦</button>
+            <button class="touch-star" onclick="moveStar(this)">✧</button>
+
+        </div>
+
+        <p class="star-message" id="starMessage">
+            Elegí una estrella ♡
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CIERRE -->
+
+<section class="future-section">
+
+    <div class="content reveal">
+
+        <h2 class="future-title">
+            Esto es solo el principio.
+        </h2>
+
+        <p class="future-subtitle">
+            Por todas las fechas que todavía nos quedan,
+            todas las risas, todas las historias y todos
+            los meses que todavía tenemos por delante.
+        </p>
+
+        <div style="font-size:45px;color:#ff75ad;">
+            ∞ ♡
+        </div>
+
+        <p style="margin-top:25px;color:#ff75ad;">
+            Te amo, Illary.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- MODAL ORIGINAL -->
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <p id="modalText"></p>
+        <div class="close" onclick="closeModal()">cerrar</div>
+    </div>
+</div>
 
 <script>
 
-/* =========================
-   DESBLOQUEO
-========================= */
+/* DESBLOQUEO */
 
 const correctPassword = "sos mi estrella";
 
@@ -1054,9 +1047,7 @@ function unlockPage() {
 
     const input = document
         .getElementById("passwordInput")
-        .value
-        .trim()
-        .toLowerCase();
+        .value.trim().toLowerCase();
 
     const error = document.getElementById("errorMessage");
 
@@ -1071,34 +1062,22 @@ function unlockPage() {
         createPinkStars();
 
         setTimeout(() => {
-
-            document
-                .getElementById("lockScreen")
-                .remove();
-
+            document.getElementById("lockScreen").remove();
         }, 1400);
 
     } else {
-
         error.textContent = "Nope... probá de nuevo 👀";
-
     }
 }
 
 document
     .getElementById("passwordInput")
     .addEventListener("keydown", function(event) {
-
-        if (event.key === "Enter") {
-            unlockPage();
-        }
-
+        if (event.key === "Enter") unlockPage();
     });
 
 
-/* =========================
-   CREAR ESTRELLAS
-========================= */
+/* CREAR ESTRELLAS */
 
 const stars = document.getElementById("stars");
 
@@ -1107,7 +1086,6 @@ for(let i = 0; i < 180; i++){
     const star = document.createElement("div");
 
     star.className = "star";
-
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
 
@@ -1115,16 +1093,13 @@ for(let i = 0; i < 180; i++){
 
     star.style.width = size + "px";
     star.style.height = size + "px";
-
     star.style.animationDelay = Math.random() * 4 + "s";
 
     stars.appendChild(star);
 }
 
 
-/* =========================
-   APARECER AL HACER SCROLL
-========================= */
+/* APARECER AL HACER SCROLL */
 
 const reveals = document.querySelectorAll(".reveal");
 
@@ -1133,9 +1108,7 @@ const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
 
         if(entry.isIntersecting){
-
             entry.target.classList.add("show");
-
         }
 
     });
@@ -1147,95 +1120,142 @@ const observer = new IntersectionObserver((entries) => {
 reveals.forEach(element => observer.observe(element));
 
 
-/* =========================
-   ABRIR FRASE
-========================= */
+/* ABRIR FRASE */
 
 function openModal(text){
-
     document.getElementById("modalText").textContent = text;
-
     document.getElementById("modal").classList.add("active");
-
 }
 
 
-/* =========================
-   CERRAR FRASE
-========================= */
+/* CERRAR FRASE */
 
 function closeModal(){
-
     document.getElementById("modal").classList.remove("active");
-
 }
 
 
-/* =========================
-   RESPUESTA SÍ
-========================= */
+/* RESPUESTA SÍ */
 
 function yesAnswer(){
 
-    const message =
-        document.getElementById("finalMessage");
+    const message = document.getElementById("finalMessage");
 
-    message.textContent =
-        "gracias novia,te quiero mucho.";
+    message.textContent = "gracias novia,te quiero mucho.";
 
     createPinkStars();
-
 }
 
 
-/* =========================
-   RESPUESTA NO
-========================= */
+/* RESPUESTA NO */
 
 function noAnswer(){
 
-    const message =
-        document.getElementById("finalMessage");
+    const message = document.getElementById("finalMessage");
 
-    message.textContent =
-        "uuuhh mal ahí wacho,ánimos";
-
+    message.textContent = "uuuhh mal ahí wacho,ánimos";
 }
 
 
-/* =========================
-   ESTRELLAS ROSAS
-========================= */
+/* ESTRELLAS ROSAS */
 
 function createPinkStars(){
 
     for(let i = 0; i < 55; i++){
 
-        const star =
-            document.createElement("div");
+        const star = document.createElement("div");
 
         star.className = "pink-star";
-
         star.textContent = "★";
 
-        star.style.left =
-            Math.random() * 100 + "vw";
-
-        star.style.top =
-            (55 + Math.random() * 35) + "vh";
-
-        star.style.animationDelay =
-            Math.random() * .8 + "s";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = (55 + Math.random() * 35) + "vh";
+        star.style.animationDelay = Math.random() * .8 + "s";
 
         document.body.appendChild(star);
 
         setTimeout(() => {
-
             star.remove();
-
         }, 2500);
 
     }
+}
+
+
+/* =========================
+   CONTADOR ASCENDENTE
+========================= */
+
+// FECHA DE INICIO: 1 DE SEPTIEMBRE DE 2026
+
+const relationshipStart = new Date("2026-09-01T00:00:00");
+
+function updateLoveCounter() {
+
+    const now = new Date();
+    const difference = now - relationshipStart;
+
+    if (difference < 0) return;
+
+    const totalSeconds = Math.floor(difference / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("days").textContent = days;
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateLoveCounter();
+
+setInterval(updateLoveCounter, 1000);
+
+
+/* =========================
+   ESTRELLAS INTERACTIVAS
+========================= */
+
+const starMessages = [
+    "Un deseo para nosotros. ♡",
+    "Ojalá nos queden infinitas noches juntos.",
+    "Mi lugar favorito siempre será contigo.",
+    "Por todos los momentos que todavía no vivimos.",
+    "Sos mi estrella favorita.",
+    "Un mes y muchísimas historias por delante.",
+    "Que nunca nos falten motivos para sonreír.",
+    "Siempre voy a elegirte.",
+    "Lo mejor todavía está por llegar. 🤍"
+];
+
+function moveStar(element) {
+
+    element.classList.remove("moved");
+
+    void element.offsetWidth;
+
+    element.classList.add("moved");
+
+    const message = document.getElementById("starMessage");
+
+    const index = Math.floor(Math.random() * starMessages.length);
+
+    message.textContent = starMessages[index];
+
+    createPinkStars();
+
+    setTimeout(() => {
+        element.classList.remove("moved");
+    }, 1200);
 
 }
 
