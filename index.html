@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -77,6 +76,7 @@ body {
     background: transparent;
     text-align: center;
     font-size: 17px;
+    color: #000;
 }
 
 #passwordInput:focus {
@@ -253,17 +253,19 @@ section {
 }
 
 .photo {
+    --rot: 0deg;
     width: min(390px, 88vw);
     height: 470px;
     object-fit: cover;
     border-radius: 18px;
     cursor: pointer;
-    transition: .6s;
+    transform: rotate(var(--rot));
+    transition: transform .5s ease, box-shadow .5s ease;
     box-shadow: 0 15px 50px rgba(0,0,0,.7);
 }
 
 .photo:hover {
-    transform: scale(1.04) rotate(1deg);
+    transform: scale(1.04) rotate(0deg);
     box-shadow: 0 0 40px rgba(255,70,150,.35);
 }
 
@@ -280,15 +282,15 @@ section {
     font-size: 13px;
 }
 
-.photo-section:nth-of-type(3) .photo { transform: rotate(2deg); }
-.photo-section:nth-of-type(4) .photo { transform: rotate(-2deg); }
-.photo-section:nth-of-type(5) .photo { transform: rotate(1deg); }
-.photo-section:nth-of-type(6) .photo { transform: rotate(-1.5deg); }
-.photo-section:nth-of-type(7) .photo { transform: rotate(2.5deg); }
-.photo-section:nth-of-type(8) .photo { transform: rotate(-2deg); }
-.photo-section:nth-of-type(9) .photo { transform: rotate(1deg); }
-.photo-section:nth-of-type(10) .photo { transform: rotate(-1deg); }
-.photo-section:nth-of-type(11) .photo { transform: rotate(2deg); }
+.photo-section:nth-of-type(3) .photo { --rot: 2deg; }
+.photo-section:nth-of-type(4) .photo { --rot: -2deg; }
+.photo-section:nth-of-type(5) .photo { --rot: 1deg; }
+.photo-section:nth-of-type(6) .photo { --rot: -1.5deg; }
+.photo-section:nth-of-type(7) .photo { --rot: 2.5deg; }
+.photo-section:nth-of-type(8) .photo { --rot: -2deg; }
+.photo-section:nth-of-type(9) .photo { --rot: 1deg; }
+.photo-section:nth-of-type(10) .photo { --rot: -1deg; }
+.photo-section:nth-of-type(11) .photo { --rot: 2deg; }
 
 /* MODAL */
 
@@ -323,9 +325,11 @@ section {
 }
 
 .close {
+    display: inline-block;
     margin-top: 30px;
     color: #ff5da2;
     cursor: pointer;
+    user-select: none;
 }
 
 @keyframes modalIn {
@@ -510,6 +514,7 @@ section {
 
 .counter-box {
     width: min(750px, 95vw);
+    margin: 0 auto;
     padding: 35px 15px;
     border: 1px solid rgba(255,79,154,.5);
     border-radius: 22px;
@@ -980,15 +985,15 @@ section {
 
         <div class="interactive-stars">
 
-            <button class="touch-star" onclick="moveStar(this)">✦</button>
-            <button class="touch-star" onclick="moveStar(this)">★</button>
-            <button class="touch-star" onclick="moveStar(this)">✧</button>
-            <button class="touch-star" onclick="moveStar(this)">★</button>
-            <button class="touch-star" onclick="moveStar(this)">✦</button>
-            <button class="touch-star" onclick="moveStar(this)">✧</button>
-            <button class="touch-star" onclick="moveStar(this)">★</button>
-            <button class="touch-star" onclick="moveStar(this)">✦</button>
-            <button class="touch-star" onclick="moveStar(this)">✧</button>
+            <button type="button" class="touch-star" onclick="moveStar(this)">✦</button>
+            <button type="button" class="touch-star" onclick="moveStar(this)">★</button>
+            <button type="button" class="touch-star" onclick="moveStar(this)">✧</button>
+            <button type="button" class="touch-star" onclick="moveStar(this)">★</button>
+            <button type="button" class="touch-star" onclick="moveStar(this)">✦</button>
+            <button type="button" class="touch-star" onclick="moveStar(this)">✧</button>
+            <button type="button" class="touch-star" onclick="moveStar(this)">★</button>
+            <button type="button" class="touch-star" onclick="moveStar(this)">✦</button>
+            <button type="button" class="touch-star" onclick="moveStar(this)">✧</button>
 
         </div>
 
@@ -1062,7 +1067,8 @@ function unlockPage() {
         createPinkStars();
 
         setTimeout(() => {
-            document.getElementById("lockScreen").remove();
+            const lockEl = document.getElementById("lockScreen");
+            if (lockEl) lockEl.remove();
         }, 1400);
 
     } else {
@@ -1122,17 +1128,31 @@ reveals.forEach(element => observer.observe(element));
 
 /* ABRIR FRASE */
 
+const modalEl = document.getElementById("modal");
+
 function openModal(text){
     document.getElementById("modalText").textContent = text;
-    document.getElementById("modal").classList.add("active");
+    modalEl.classList.add("active");
 }
 
 
 /* CERRAR FRASE */
 
 function closeModal(){
-    document.getElementById("modal").classList.remove("active");
+    modalEl.classList.remove("active");
 }
+
+modalEl.addEventListener("click", function(event){
+    if(event.target === modalEl){
+        closeModal();
+    }
+});
+
+document.addEventListener("keydown", function(event){
+    if(event.key === "Escape" && modalEl.classList.contains("active")){
+        closeModal();
+    }
+});
 
 
 /* RESPUESTA SÍ */
@@ -1193,9 +1213,7 @@ const relationshipStart = new Date("2026-09-01T00:00:00");
 function updateLoveCounter() {
 
     const now = new Date();
-    const difference = now - relationshipStart;
-
-    if (difference < 0) return;
+    const difference = Math.max(0, now - relationshipStart);
 
     const totalSeconds = Math.floor(difference / 1000);
 
