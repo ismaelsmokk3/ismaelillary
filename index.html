@@ -640,7 +640,7 @@ section {
 }
 
 /* =========================
-   NUEVA SECCIÓN: CUMPLEAÑOS
+   TARTA INTERACTIVA CUMPLEAÑOS
 ========================= */
 
 .birthday-card {
@@ -743,6 +743,13 @@ section {
     min-height: 50px;
     line-height: 1.6;
     margin-bottom: 20px;
+}
+
+.cake-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 .relight-btn {
@@ -1127,7 +1134,7 @@ section {
 
 </section>
 
-<!-- NUEVA SECCIÓN: CUMPLEAÑOS INTERACTIVO -->
+<!-- TARTA INTERACTIVA CUMPLEAÑOS -->
 
 <section class="future-section">
 
@@ -1175,9 +1182,14 @@ section {
                 Faltan 5 velitas por apagar ✨
             </p>
 
-            <button type="button" class="relight-btn" onclick="relightCandles()">
-                Volver a encender velitas
-            </button>
+            <div class="cake-actions">
+                <button type="button" class="relight-btn" onclick="blowAllCandles()">
+                    Soplar todas
+                </button>
+                <button type="button" class="relight-btn" onclick="relightCandles()">
+                    Volver a encender
+                </button>
+            </div>
 
         </div>
 
@@ -1459,14 +1471,10 @@ function moveStar(element) {
 
 
 /* =========================
-   CUMPLEAÑOS INTERACTIVO
+   TARTA INTERACTIVA CUMPLEAÑOS
 ========================= */
 
-function blowCandle(candleEl) {
-    if (candleEl.classList.contains("blown")) return;
-
-    candleEl.classList.add("blown");
-
+function updateCakeStatus() {
     const allCandles = document.querySelectorAll(".candle-btn");
     const remaining = document.querySelectorAll(".candle-btn:not(.blown)").length;
     const statusEl = document.getElementById("birthdayStatus");
@@ -1480,6 +1488,18 @@ function blowCandle(candleEl) {
         createPinkStars();
         setTimeout(createPinkStars, 450);
     }
+}
+
+function blowCandle(candleEl) {
+    if (candleEl.classList.contains("blown")) return;
+    candleEl.classList.add("blown");
+    updateCakeStatus();
+}
+
+function blowAllCandles() {
+    const allCandles = document.querySelectorAll(".candle-btn");
+    allCandles.forEach(c => c.classList.add("blown"));
+    updateCakeStatus();
 }
 
 function relightCandles() {
