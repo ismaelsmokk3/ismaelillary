@@ -639,6 +639,128 @@ section {
     font-size: 15px;
 }
 
+/* =========================
+   NUEVA SECCIÓN: CUMPLEAÑOS
+========================= */
+
+.birthday-card {
+    width: min(720px, 95vw);
+    margin: 0 auto;
+    padding: 40px 25px;
+    border: 1px solid rgba(255,79,154,.6);
+    border-radius: 22px;
+    background: rgba(5,5,5,.9);
+    box-shadow: 0 0 50px rgba(255,70,150,.15);
+}
+
+.candles-row {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.candle-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px;
+    transition: transform .25s ease;
+}
+
+.candle-btn:hover {
+    transform: translateY(-4px) scale(1.08);
+}
+
+.flame {
+    width: 14px;
+    height: 22px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 70%, #fff799, #ff9900 55%, #ff4f9a 100%);
+    box-shadow: 0 0 18px #ff9900, 0 0 30px rgba(255,79,154,.7);
+    animation: flicker .45s infinite alternate;
+    margin-bottom: 3px;
+    transition: opacity .35s ease, transform .35s ease;
+}
+
+.candle-btn.blown .flame {
+    opacity: 0;
+    transform: scale(.2);
+    animation: none;
+}
+
+.candle-stick {
+    width: 12px;
+    height: 38px;
+    border-radius: 5px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #ff75ad,
+        #ff75ad 6px,
+        #fff 6px,
+        #fff 12px
+    );
+}
+
+.cake {
+    width: min(270px, 78vw);
+    margin: 0 auto 28px;
+}
+
+.cake-top {
+    height: 36px;
+    background: linear-gradient(90deg, #ff5da2, #ff8ec2, #ff5da2);
+    border-radius: 18px 18px 8px 8px;
+    box-shadow: 0 0 25px rgba(255,79,154,.35);
+}
+
+.cake-body {
+    height: 76px;
+    background: linear-gradient(180deg, #2b1020, #160710);
+    border: 1px solid rgba(255,79,154,.45);
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff9ec7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-3deg); }
+    100% { transform: scale(1.12) rotate(3deg); }
+}
+
+.birthday-status {
+    color: #ff75ad;
+    font-size: 17px;
+    min-height: 50px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.relight-btn {
+    padding: 10px 22px;
+    border: 1px solid rgba(255,79,154,.6);
+    border-radius: 25px;
+    background: transparent;
+    color: #ff9ec7;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.relight-btn:hover {
+    background: #ff4f9a;
+    color: #fff;
+}
+
 /* MÓVIL */
 
 @media (max-width:600px) {
@@ -1005,6 +1127,64 @@ section {
 
 </section>
 
+<!-- NUEVA SECCIÓN: CUMPLEAÑOS INTERACTIVO -->
+
+<section class="future-section">
+
+    <div class="content reveal">
+
+        <h2 class="future-title">
+            ¡Feliz cumpleaños, Illary! ♡
+        </h2>
+
+        <p class="future-subtitle">
+            Pedí un deseo y tocá cada velita para apagarla.
+        </p>
+
+        <div class="birthday-card">
+
+            <div class="candles-row" id="candlesRow">
+                <button type="button" class="candle-btn" onclick="blowCandle(this)" aria-label="Velita 1">
+                    <span class="flame"></span>
+                    <span class="candle-stick"></span>
+                </button>
+                <button type="button" class="candle-btn" onclick="blowCandle(this)" aria-label="Velita 2">
+                    <span class="flame"></span>
+                    <span class="candle-stick"></span>
+                </button>
+                <button type="button" class="candle-btn" onclick="blowCandle(this)" aria-label="Velita 3">
+                    <span class="flame"></span>
+                    <span class="candle-stick"></span>
+                </button>
+                <button type="button" class="candle-btn" onclick="blowCandle(this)" aria-label="Velita 4">
+                    <span class="flame"></span>
+                    <span class="candle-stick"></span>
+                </button>
+                <button type="button" class="candle-btn" onclick="blowCandle(this)" aria-label="Velita 5">
+                    <span class="flame"></span>
+                    <span class="candle-stick"></span>
+                </button>
+            </div>
+
+            <div class="cake">
+                <div class="cake-top"></div>
+                <div class="cake-body">FELIZ CUMPLE ♡</div>
+            </div>
+
+            <p class="birthday-status" id="birthdayStatus">
+                Faltan 5 velitas por apagar ✨
+            </p>
+
+            <button type="button" class="relight-btn" onclick="relightCandles()">
+                Volver a encender velitas
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
 <!-- CIERRE -->
 
 <section class="future-section">
@@ -1275,6 +1455,38 @@ function moveStar(element) {
         element.classList.remove("moved");
     }, 1200);
 
+}
+
+
+/* =========================
+   CUMPLEAÑOS INTERACTIVO
+========================= */
+
+function blowCandle(candleEl) {
+    if (candleEl.classList.contains("blown")) return;
+
+    candleEl.classList.add("blown");
+
+    const allCandles = document.querySelectorAll(".candle-btn");
+    const remaining = document.querySelectorAll(".candle-btn:not(.blown)").length;
+    const statusEl = document.getElementById("birthdayStatus");
+
+    if (remaining > 0) {
+        statusEl.textContent = remaining === 1
+            ? "¡Falta 1 velita más para pedir el deseo!"
+            : `Faltan ${remaining} velitas por apagar ✨`;
+    } else {
+        statusEl.textContent = "¡Feliz cumpleaños, Illary! Que se cumpla todo lo que soñás ♡";
+        createPinkStars();
+        setTimeout(createPinkStars, 450);
+    }
+}
+
+function relightCandles() {
+    const allCandles = document.querySelectorAll(".candle-btn");
+    allCandles.forEach(c => c.classList.remove("blown"));
+    document.getElementById("birthdayStatus").textContent =
+        `Faltan ${allCandles.length} velitas por apagar ✨`;
 }
 
 </script>
